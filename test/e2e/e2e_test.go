@@ -65,7 +65,7 @@ var _ = Describe("Manager", Ordered, func() {
 			}
 
 			By("Fetching controller manager pod description")
-			cmd = kubectl(operatorNamespace, "describe", "pod", controllerPodName)
+			cmd = kubectl(operatorNamespace, kubectlDescribe, "pod", controllerPodName)
 			podDescription, err := runCmd(cmd)
 			if err == nil {
 				fmt.Println("Pod description:\n", podDescription)
@@ -86,7 +86,7 @@ var _ = Describe("Manager", Ordered, func() {
 				g.Expect(controllerPodName).To(ContainSubstring("controller-manager"))
 
 				// Validate the pod's status
-				cmd := kubectl(operatorNamespace, kubectlGet, "pods", controllerPodName, "-o", "jsonpath={.status.phase}")
+				cmd := kubectl(operatorNamespace, kubectlGet, kubectlPods, controllerPodName, "-o", "jsonpath={.status.phase}")
 				output, err := runCmd(cmd)
 				g.Expect(err).NotTo(HaveOccurred())
 				g.Expect(output).To(Equal("Running"), "Incorrect controller-manager pod status")
@@ -166,7 +166,7 @@ var _ = Describe("Manager", Ordered, func() {
 
 			By("waiting for the curl-metrics pod to complete.")
 			verifyCurlUp := func(g Gomega) {
-				cmd := kubectl(operatorNamespace, kubectlGet, "pods", "curl-metrics", "-o", "jsonpath={.status.phase}")
+				cmd := kubectl(operatorNamespace, kubectlGet, kubectlPods, "curl-metrics", "-o", "jsonpath={.status.phase}")
 				output, err := runCmd(cmd)
 				g.Expect(err).NotTo(HaveOccurred())
 				g.Expect(output).To(Equal("Succeeded"), "curl pod in wrong status")

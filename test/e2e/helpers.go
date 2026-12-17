@@ -41,7 +41,9 @@ import (
 
 const (
 	// kubectlGet is the kubectl get verb
-	kubectlGet = "get"
+	kubectlGet      = "get"
+	kubectlDescribe = "describe"
+	kubectlPods     = "pods"
 	// certManagerNamespace is the namespace cert-manager is installed into
 	certManagerNamespace = "cert-manager"
 	// defaultCertManagerVersion is the pinned cert-manager release used by default.
@@ -518,7 +520,7 @@ func currentControllerPodName() string {
 	cmd := kubectl(
 		operatorNamespace,
 		kubectlGet,
-		"pods",
+		kubectlPods,
 		"-l",
 		"control-plane=controller-manager",
 		"-o",
@@ -680,8 +682,8 @@ func installCertManager() error {
 func dumpCertManagerDiagnostics() {
 	_, _ = fmt.Fprintln(GinkgoWriter, "===== cert-manager diagnostics =====")
 	for _, args := range [][]string{
-		{kubectlGet, "pods", "-n", certManagerNamespace, "-o", "wide"},
-		{"describe", "pods", "-n", certManagerNamespace},
+		{kubectlGet, kubectlPods, "-n", certManagerNamespace, "-o", "wide"},
+		{kubectlDescribe, kubectlPods, "-n", certManagerNamespace},
 		{kubectlGet, "events", "-n", certManagerNamespace, "--sort-by=.lastTimestamp"},
 		{kubectlGet, "deployments", "-n", certManagerNamespace, "-o", "wide"},
 		{kubectlGet, "validatingwebhookconfiguration", "cert-manager-webhook", "-o", "yaml"},
@@ -690,6 +692,25 @@ func dumpCertManagerDiagnostics() {
 		_, _ = fmt.Fprintf(GinkgoWriter, "$ kubectl %s\n%s\n", strings.Join(args, " "), out)
 	}
 	_, _ = fmt.Fprintln(GinkgoWriter, "===== end cert-manager diagnostics =====")
+}
+
+// dumpBindplaneDiagnostics prints the state of the Bindplane workloads. Call it before
+// cleanup, while the pods still exist.
+func dumpBindplaneDiagnostics() {
+	selector := "app.kubernetes.io/instance=" + bindplaneName
+	_, _ = fmt.Fprintln(GinkgoWriter, "===== Bindplane diagnostics =====")
+	for _, args := range [][]string{
+		{kubectlGet, kubectlPods},
+		{kubectlDescribe, kubectlPods},
+		{kubectlGet, "events", "--sort-by=.lastTimestamp"},
+		{kubectlDescribe, "nodes"},
+		{"logs", "-l", selector, "--all-containers", "--prefix", "--ignore-errors", "--tail=100"},
+		{"logs", "-l", selector, "--all-containers", "--prefix", "--ignore-errors", "--tail=100", "--previous"},
+	} {
+		out, _ := kubectl(bindplaneNamespace, args...).CombinedOutput()
+		_, _ = fmt.Fprintf(GinkgoWriter, "$ kubectl %s\n%s\n", strings.Join(args, " "), out)
+	}
+	_, _ = fmt.Fprintln(GinkgoWriter, "===== end Bindplane diagnostics =====")
 }
 
 func warnError(err error) {
