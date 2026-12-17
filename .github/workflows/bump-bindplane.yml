@@ -27,7 +27,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Clone the code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
@@ -37,7 +37,7 @@ jobs:
 
       - name: Setup Go
         if: steps.version.outputs.new != ''
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
 
