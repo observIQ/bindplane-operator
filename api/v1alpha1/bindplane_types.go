@@ -35,7 +35,7 @@ type BindplaneSpec struct {
 	// explicit image override, plus a new database migration Job before downstream workloads
 	// are updated.
 	// +optional
-	// +kubebuilder:default="1.99.1"
+	// +kubebuilder:default="1.105.3"
 	Version string `json:"version,omitempty"`
 
 	// Config contains Bindplane's configuration (license, auth, network, store, eventBus)
@@ -240,7 +240,7 @@ type BindplaneComponentSpec struct {
 	ExtraVolumeMounts []corev1.VolumeMount `json:"extraVolumeMounts,omitempty"`
 
 	// Image overrides the container image for Bindplane Node. When set, the value is used
-	// verbatim as a full OCI reference (e.g. "myregistry.example.com/bindplane-ee:1.99.1" or
+	// verbatim as a full OCI reference (e.g. "myregistry.example.com/bindplane-ee:1.105.3" or
 	// "ghcr.io/observiq/bindplane-ee@sha256:..."). When empty, the image is derived from spec.version.
 	// +optional
 	// +kubebuilder:validation:MinLength=1
