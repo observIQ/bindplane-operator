@@ -1258,28 +1258,28 @@ Example — mirror all images through a private registry while keeping the globa
 
 ```yaml
 spec:
-  version: "1.99.1"
+  version: "1.105.3"
   bindplane:
-    image: "registry.corp.example.com/bindplane/bindplane-ee:1.99.1"
+    image: "registry.corp.example.com/bindplane/bindplane-ee:1.105.3"
   nats:
-    image: "registry.corp.example.com/bindplane/bindplane-ee:1.99.1"
+    image: "registry.corp.example.com/bindplane/bindplane-ee:1.105.3"
   bindplaneJobs:
-    image: "registry.corp.example.com/bindplane/bindplane-ee:1.99.1"
+    image: "registry.corp.example.com/bindplane/bindplane-ee:1.105.3"
   bindplaneJobsMigrate:
-    image: "registry.corp.example.com/bindplane/bindplane-ee:1.99.1"
+    image: "registry.corp.example.com/bindplane/bindplane-ee:1.105.3"
   transformAgent:
-    image: "registry.corp.example.com/bindplane/bindplane-transform-agent:1.99.1-bindplane"
+    image: "registry.corp.example.com/bindplane/bindplane-transform-agent:1.105.3-bindplane"
   tsdb:
-    image: "registry.corp.example.com/bindplane/bindplane-prometheus:1.99.1"
+    image: "registry.corp.example.com/bindplane/bindplane-prometheus:1.105.3"
 ```
 
 Example — pin only Jobs Migrate to a hotfix image:
 
 ```yaml
 spec:
-  version: "1.99.1"
+  version: "1.105.3"
   bindplaneJobsMigrate:
-    image: "ghcr.io/observiq/bindplane-ee:1.99.1-hotfix"
+    image: "ghcr.io/observiq/bindplane-ee:1.105.3-hotfix"
 ```
 
 > **Warning:** `spec.bindplaneJobsMigrate.image` controls the image used by the database migration Job. The operator gates downstream rollouts on this Job completing successfully and records the migrate image in `status.components.jobsMigrate.image`. If you pin jobs-migrate to a different version than node, jobs, and nats, ensure the migration is compatible with the runtime image — the operator does not enforce this constraint.

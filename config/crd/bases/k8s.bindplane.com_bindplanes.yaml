@@ -36080,7 +36080,7 @@ spec:
                     type: object
                 type: object
               version:
-                default: 1.99.1
+                default: 1.105.3
                 type: string
             required:
             - config
