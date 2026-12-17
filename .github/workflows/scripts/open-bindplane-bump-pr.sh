@@ -19,7 +19,7 @@ set -euo pipefail
 : "${NEW:?NEW is not set}"
 : "${BRANCH:?BRANCH is not set}"
 
-TITLE="feat: bump default Bindplane version to ${NEW}"
+TITLE="[TEST, do not merge] feat: bump default Bindplane version to ${NEW}"
 
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -29,7 +29,7 @@ git commit -am "${TITLE}"
 # PR does not block this one.
 git push --force origin "${BRANCH}"
 
-gh pr create --base main --head "${BRANCH}" \
+gh pr create --base test/bump-bindplane-workflow --head "${BRANCH}" \
   --title "${TITLE}" \
   --body "Sync default version using daily cron."
 

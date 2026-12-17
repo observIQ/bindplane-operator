@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: "17 13 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - test/bump-bindplane-workflow
 
 permissions:
   contents: write       # push the branch
@@ -29,7 +32,7 @@ jobs:
       - name: Clone the code
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: test/bump-bindplane-workflow
 
       - name: Find the latest version
         id: version

@@ -56,7 +56,7 @@ if [ "$(printf '%s\n' "${OLD}" "${NEW}" | sort -V | tail -n 1)" = "${OLD}" ]; th
   exit 0
 fi
 
-BRANCH="bot/bindplane-${NEW}"
+BRANCH="bot-test/bindplane-${NEW}"
 PR_COUNT=$(gh pr list --head "${BRANCH}" --state all --json number --jq length)
 if [ "${PR_COUNT}" -ne 0 ]; then
   echo "A PR for ${NEW} already exists."
