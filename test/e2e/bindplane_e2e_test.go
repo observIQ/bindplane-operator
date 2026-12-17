@@ -82,6 +82,12 @@ var _ = Describe("Bindplane workloads", Ordered, Label(ginkgoLabelRequiresLicens
 		waitForMinimalBindplaneBaseline()
 	})
 
+	AfterEach(func() {
+		if CurrentSpecReport().Failed() {
+			dumpBindplaneDiagnostics()
+		}
+	})
+
 	AfterAll(func() {
 		cleanupBindplane(bindplaneName, bindplaneNamespace, 2*time.Minute)
 		deleteBindplaneLicenseSecret(bindplaneNamespace)

@@ -1,0 +1,56 @@
+name: Bump Bindplane
+
+# Opens a PR that updates the default Bindplane version (spec.version) when a
+# newer release is published to GHCR.
+#
+# Closing a PR without merging it skips that version: the job does not open a
+# second PR for a version that already has one.
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write       # push the branch
+  pull-requests: write  # open the PR
+  actions: write        # start CI on the branch
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    name: Bump Bindplane
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Clone the code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Find the latest version
+        id: version
+        run: .github/workflows/scripts/find-bindplane-version.sh
+
+      - name: Setup Go
+        if: steps.version.outputs.new != ''
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Update the version
+        if: steps.version.outputs.new != ''
+        run: .github/workflows/scripts/update-bindplane-version.sh
+        env:
+          OLD: ${{ steps.version.outputs.old }}
+          NEW: ${{ steps.version.outputs.new }}
+
+      - name: Open a pull request and start CI
+        if: steps.version.outputs.new != ''
+        run: .github/workflows/scripts/open-bindplane-bump-pr.sh
+        env:
+          NEW: ${{ steps.version.outputs.new }}
+          BRANCH: ${{ steps.version.outputs.branch }}
