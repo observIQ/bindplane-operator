@@ -2,6 +2,8 @@ name: CI
 
 on:
   merge_group:
+  # Dispatched by bump-bindplane.yml. PRs opened with GITHUB_TOKEN do not start CI.
+  workflow_dispatch:
   push:
     branches:
       - main
