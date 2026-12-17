@@ -47,7 +47,7 @@ const (
 	// defaultCertManagerVersion is the pinned cert-manager release used by default.
 	// Bump this when upgrading the github.com/cert-manager/cert-manager Go module in go.mod.
 	// Override at runtime with CERT_MANAGER_VERSION=vX.Y.Z to test a different version.
-	defaultCertManagerVersion = "v1.20.2"
+	defaultCertManagerVersion = "v1.22.0"
 	certManagerVersionEnvVar  = "CERT_MANAGER_VERSION"
 	certManagerVersionURLTmpl = "https://github.com/cert-manager/cert-manager/releases/download/%s/cert-manager.yaml"
 	projectDirE2ESuffix       = "/test/e2e"
